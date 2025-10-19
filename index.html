@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Hermosa Denise ❤️</title>
+    <style>
+        /* Estilos generales */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffc0cb; /* Fondo Rosa */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; 
+            transition: background-color 0.5s;
+        }
+
+        /* Estilos del contenedor principal (el cuadro blanco inicial) */
+        .initial-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Estilos del cierre (cordón) */
+        .zipper-cord {
+            width: 8px;
+            height: 80px;
+            background-color: #8b4513; /* Color café para el cordón */
+            margin: 0 auto;
+            border-radius: 4px;
+            cursor: pointer;
+            position: absolute;
+            top: -80px; 
+            left: 50%;
+            transform: translateX(-50%);
+            transition: height 0.3s ease-out, top 0.3s ease-out;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            animation: breathe 2s infinite; 
+        }
+
+        .zipper-cord:hover {
+            height: 100px; 
+            top: -100px;
+        }
+
+        .cord-handle {
+            width: 20px;
+            height: 20px;
+            background-color: #ff69b4; 
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 3px solid white;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+        }
+        
+        @keyframes breathe {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* Estilos del contenido oculto (Video y Pregunta) */
+        .hidden-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+            display: none; 
+            animation: fadeIn 1s forwards;
+            position: relative;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* Contenedor del video de YouTube */
+        .video-container {
+            /* Los shorts de YouTube tienen un formato vertical (9:16) */
+            width: 200px; 
+            height: 350px;
+            margin-bottom: 20px;
+            overflow: hidden; 
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+
+        .hidden-content h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 2.5vmin;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+            width: 100%;
+            max-width: 250px; 
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.3s;
+            z-index: 20;
+            flex-grow: 0; 
+            flex-shrink: 0;
+            margin: 0 5px; 
+        }
+        
+        /* Botón SI */
+        #yes-btn {
+            background-color: #4CAF50; 
+            color: white;
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #4CAF50;
+        }
+
+        /* Botón NO (el escurridizo) */
+        #no-btn {
+            background-color: #f44336; 
+            color: white;
+            position: absolute; 
+            left: 100%; 
+            transform: translateX(-100%);
+            top: 0;
+            z-index: 21; 
+        }
+
+        /* Estilos del mensaje final (corazón) */
+        .final-message {
+            display: none; 
+            text-align: center;
+            color: white;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+            animation: popUp 1s forwards;
+        }
+
+        .final-message span {
+            font-size: 15vmin; 
+            animation: heartbeat 1.5s infinite;
+            display: block;
+            margin-bottom: 20px;
+        }
+        
+        .final-message p {
+            font-size: 4vmin;
+            margin: 10px 0;
+            line-height: 1.4;
+            color: #333; 
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .final-message .name-text {
+            color: #ff69b4; 
+            font-weight: bold;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="initial-box" id="initial-box">
+        <div class="zipper-cord" id="zipper-cord">
+            <div class="cord-handle"></div>
+        </div>
+        <h1 style="color: #333; margin-top: 50px; font-size: 5vmin;">
+            ¡Hola, <span style="color: #ff69b4;">Denise</span>!
+        </h1>
+        <p style="color: #666; font-size: 2.5vmin;">
+            Tira del cordón <span style="font-size: 3vmin;">🫢😍❤️‍🩹</span>
+        </p>
+    </div>
+
+    <div class="hidden-content" id="hidden-content">
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/OKrMEXueDTw?autoplay=1&mute=1" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+            ></iframe>
+        </div>
+        <h2>¿Quieres salir conmigo?</h2>
+        <div class="buttons">
+            <button class="btn" id="yes-btn">Sí</button>
+            <button class="btn" id="no-btn">No</button>
+        </div>
+    </div>
+    
+    <div class="final-message" id="final-message">
+        <span>❤️</span>
+        <p>¡Gracias mi amor! 🥰 Te amo.</p>
+        <p class="name-text">Te pones hermosa mi Denise</p>
+        <p style="font-size: 2vmin;">Besitos</p>
+    </div>
+    
+    <script>
+        const cord = document.getElementById('zipper-cord');
+        const initialBox = document.getElementById('initial-box');
+        const hiddenContent = document.getElementById('hidden-content');
+        const finalMessage = document.getElementById('final-message');
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const body = document.body;
+
+        // --- 1. Tirar del cordón ---
+        cord.addEventListener('click', () => {
+            cord.style.top = '100%';
+            cord.style.opacity = '0';
+            
+            setTimeout(() => {
+                initialBox.style.display = 'none';
+                hiddenContent.style.display = 'flex'; // Muestra el contenido oculto
+                body.style.justifyContent = 'center';
+                body.style.alignItems = 'center';
+            }, 500); 
+        });
+
+        // --- 2. Botón NO escurridizo ---
+        noBtn.addEventListener('mouseover', (e) => {
+            if (hiddenContent.style.display === 'flex') { 
+                
+                noBtn.style.position = 'fixed';
+                
+                const btnRect = noBtn.getBoundingClientRect();
+                const viewportW = window.innerWidth;
+                const viewportH = window.innerHeight;
+                
+                // Generar posición aleatoria
+                let newBodyX = Math.random() * (viewportW - btnRect.width - 40) + 20;
+                let newBodyY = Math.random() * (viewportH - btnRect.height - 40) + 20;
+                
+                // Evitar que el botón 'No' se quede muy cerca del centro donde está la caja de pregunta
+                const safeZone = 150; // Margen de seguridad alrededor del centro
+                const centerX = viewportW / 2;
+                const centerY = viewportH / 2;
+                
+                // Si la nueva posición está en el centro, la muevo a los lados
+                if (Math.abs(newBodyX - centerX) < safeZone && Math.abs(newBodyY - centerY) < safeZone) {
+                    if (Math.random() > 0.5) {
+                        newBodyX = Math.random() * (centerX - safeZone) + 20; // Lado izquierdo
+                    } else {
+                        newBodyX = Math.random() * (centerX - safeZone) + centerX + safeZone; // Lado derecho
+                    }
+                }
+
+                noBtn.style.left = `${newBodyX}px`;
+                noBtn.style.top = `${newBodyY}px`;
+                noBtn.style.transition = 'all 0.1s ease-out'; 
+            }
+        });
+        
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('¡Eso no es una opción! El único camino es "Sí" 😉');
+            
+            // Regresar el botón 'No' a su posición original relativa al contenedor
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = '100%';
+            noBtn.style.top = '0';
+        });
+
+
+        // --- 3. Botón SI (Aceptación) ---
+        yesBtn.addEventListener('click', () => {
+            hiddenContent.style.display = 'none';
+            
+            finalMessage.style.display = 'block';
+            
+            body.style.backgroundColor = '#ff69b4'; /* Cambia el fondo a rosa fuerte */
+            body.style.justifyContent = 'center';
+            body.style.alignItems = 'center';
+        });
+        
+    </script>
+</body>
+</html>
